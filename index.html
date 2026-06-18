@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e2433" />
+  <title>Arslan's 16th Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#0e2433;--navy2:#132f43;--cream:#f7efe2;--paper:#fff9ee;--gold:#c7a35a;--red:#9d2634;--blue:#244f71;--text:#22323d;--muted:#6b7883;--line:rgba(199,163,90,.38);--shadow:rgba(5,16,24,.24)}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 50% -10%,rgba(255,255,255,.18),transparent 34%),radial-gradient(circle at 20% 18%,rgba(199,163,90,.22),transparent 28%),radial-gradient(circle at 90% 82%,rgba(157,38,52,.2),transparent 30%),linear-gradient(180deg,#0e2433 0%,#123047 44%,#081a27 100%);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;opacity:.16;background-image:linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%),linear-gradient(-45deg,rgba(255,255,255,.045) 25%,transparent 25%);background-size:34px 34px;pointer-events:none}
+    .app{position:relative;z-index:1;width:min(100%,500px);margin:0 auto;padding:18px 12px 42px}
+    .card{position:relative;min-height:calc(100vh - 36px);margin-bottom:18px;padding:34px 22px;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;border-radius:34px;border:1px solid rgba(224,196,122,.35);background:linear-gradient(180deg,rgba(255,250,240,.94),rgba(247,239,226,.98));box-shadow:0 24px 70px var(--shadow)}
+    .card.dark{color:var(--cream);background:linear-gradient(180deg,rgba(18,47,67,.92),rgba(8,26,39,.96))}
+    .card:before,.card:after{content:"";position:absolute;left:-18%;right:-18%;height:86px;pointer-events:none;opacity:.78;z-index:2;background:linear-gradient(90deg,transparent 0 8%,rgba(157,38,52,.82) 8% 18%,rgba(247,239,226,.85) 18% 28%,rgba(36,79,113,.8) 28% 43%,rgba(199,163,90,.76) 43% 49%,rgba(247,239,226,.85) 49% 56%,rgba(157,38,52,.82) 56% 70%,rgba(36,79,113,.76) 70% 86%,transparent 86% 100%);filter:drop-shadow(0 8px 12px rgba(5,16,24,.14))}
+    .card:before{top:-40px;transform:rotate(-2deg)}.card:after{bottom:-44px;transform:rotate(2deg)}
+    .badge{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;margin:0 auto 18px;padding:9px 16px;border-radius:999px;border:1px solid rgba(199,163,90,.48);color:var(--gold);background:rgba(255,255,255,.08);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+    .card:not(.dark) .badge{background:rgba(14,36,51,.05);color:var(--red)}
+    h1,h2{position:relative;z-index:3;margin:0;font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:1px}
+    h1{color:var(--cream);font-size:clamp(46px,14vw,70px);line-height:.95;text-shadow:0 3px 0 rgba(0,0,0,.14)}
+    .card:not(.dark) h1{color:var(--navy);text-shadow:none}
+    h2{color:var(--navy);font-size:clamp(32px,9vw,48px);line-height:1.1}
+    .dark h2{color:var(--cream)}
+    .age{position:relative;z-index:3;margin:18px auto 0;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d7ba70,#a9782f);color:#fffaf1;box-shadow:0 16px 38px rgba(0,0,0,.22);font-family:Cinzel,Georgia,serif;font-size:58px;line-height:1;font-weight:700}
+    .age span{display:block;margin-top:5px;font-family:Inter,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+    .subtitle{position:relative;z-index:3;margin:24px auto 0;max-width:390px;font-size:clamp(18px,5vw,23px);line-height:1.55;color:rgba(247,239,226,.86)}
+    .card:not(.dark) .subtitle{color:var(--muted)}
+    .divider{position:relative;z-index:3;width:160px;height:18px;margin:28px auto;background:radial-gradient(circle at center,var(--gold) 0 4px,transparent 5px),linear-gradient(90deg,transparent 0 12%,var(--gold) 12% 43%,transparent 43% 57%,var(--gold) 57% 88%,transparent 88%);opacity:.78}
+    .button{position:relative;z-index:3;width:100%;max-width:365px;margin:24px auto 0;border:1px solid rgba(224,196,122,.42);border-radius:999px;padding:15px 18px;font:700 16px Inter,sans-serif;background:linear-gradient(135deg,#d0ae63,#9f6f2d);color:white;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 14px 32px rgba(0,0,0,.18)}
+    .button.secondary{background:rgba(255,255,255,.08);color:var(--cream);box-shadow:none}
+    .details{position:relative;z-index:3;width:100%;max-width:390px;margin:22px auto 0;text-align:left;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(255,255,255,.46)}
+    .row{display:grid;grid-template-columns:108px 1fr;gap:12px;padding:15px;border-bottom:1px solid rgba(199,163,90,.22);font-size:15px;line-height:1.45}.row:last-child{border-bottom:0}
+    .row strong{color:var(--navy);font-weight:800}.row span{color:var(--text);font-weight:400}
+    .countdown{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:390px;margin:26px auto 0}
+    .count{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.5);padding:13px 4px 12px}.count b{display:block;font-family:Cinzel,Georgia,serif;font-size:25px;color:var(--navy);line-height:1;font-weight:700}.count span{display:block;margin-top:7px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+    .calendar{position:relative;z-index:3;max-width:390px;margin:28px auto 0;color:var(--navy)}.cal-head{display:flex;justify-content:space-between;font:600 clamp(28px,8vw,40px) Cinzel,Georgia,serif;text-transform:uppercase;margin-bottom:12px}
+    .weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}.weekdays{border:1px solid rgba(199,163,90,.52);border-radius:999px;padding:7px 5px;margin-bottom:10px;color:var(--red);font-size:13px;font-weight:800;text-transform:uppercase}.days div{min-height:31px;line-height:31px;position:relative;font-size:17px;font-weight:600;color:var(--blue)}.days .empty{opacity:0}.days .marked{color:var(--navy);font-weight:900}.days .marked:after{content:"";position:absolute;inset:-4px 3px -3px;border:2px solid var(--red);border-radius:50%;transform:rotate(-14deg)}
+    .play{position:fixed;right:17px;bottom:17px;width:58px;height:58px;z-index:10;border:0;border-radius:50%;background:rgba(14,36,51,.88);color:#e0c47a;font-size:20px;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 32px rgba(0,0,0,.22)}
+    .mark{position:fixed;right:-42px;bottom:-46px;width:176px;height:176px;z-index:6;pointer-events:none;border-radius:50%;background:linear-gradient(135deg,var(--red),#691b25);color:var(--cream);display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.22)}.mark strong{display:block;font-family:Cinzel,Georgia,serif;font-size:48px;line-height:.85}.mark span{display:block;margin-top:8px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(247,239,226,.84);font-weight:700}
+    @media(max-width:380px){.app{padding-left:8px;padding-right:8px}.card{padding-left:17px;padding-right:17px;border-radius:28px}.row{grid-template-columns:92px 1fr;font-size:14px;padding-left:12px;padding-right:12px}.mark{width:150px;height:150px}.mark strong{font-size:40px}}
+  </style>
+</head>
+<body>
+  <button class="play" id="musicBtn" type="button">▶</button>
+  <audio id="music" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+  <div class="mark"><div><strong>16</strong><span>London Night</span></div></div>
+
+  <main class="app">
+    <section class="card dark">
+      <p class="badge">Birthday Invitation</p>
+      <h1>Arslan</h1>
+      <div class="age"><div>16<span>years old</span></div></div>
+      <p class="subtitle">You are invited to celebrate Arslan’s 16th birthday in London. Dress sharp, arrive hungry, and pretend teenagers are easy to impress.</p>
+      <button class="button" id="openBtn" type="button">🎵 Open Invitation</button>
+    </section>
+
+    <section class="card">
+      <p class="badge">Save the Date</p>
+      <h2>30 July 2026</h2>
+      <div class="divider"></div>
+      <div class="details">
+        <div class="row"><strong>Date:</strong><span>30 July 2026</span></div>
+        <div class="row"><strong>Time:</strong><span>To be announced</span></div>
+        <div class="row"><strong>City:</strong><span>London</span></div>
+        <div class="row"><strong>Host:</strong><span>Arslan</span></div>
+        <div class="row"><strong>Music:</strong><span>Silent Floors</span></div>
+      </div>
+
+      <div class="calendar">
+        <div class="cal-head"><span>July</span><span>2026</span></div>
+        <div class="weekdays"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+        <div class="days">
+          <div class="empty">0</div><div class="empty">0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+          <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
+          <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div>
+          <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div>
+          <div>27</div><div>28</div><div>29</div><div class="marked">30</div><div>31</div><div class="empty">0</div><div class="empty">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="badge">Countdown</p>
+      <h2>Until the Birthday</h2>
+      <div class="countdown">
+        <div class="count"><b id="daysLeft">0</b><span>days</span></div>
+        <div class="count"><b id="hoursLeft">00</b><span>hours</span></div>
+        <div class="count"><b id="minutesLeft">00</b><span>mins</span></div>
+        <div class="count"><b id="secondsLeft">00</b><span>secs</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="badge">Venue</p>
+      <h2>Circolo Popolare</h2>
+      <div class="divider"></div>
+      <div class="details">
+        <div class="row"><strong>Place:</strong><span>Circolo Popolare</span></div>
+        <div class="row"><strong>Address:</strong><span>40-41 Rathbone Place, Fitzrovia, London W1T 1HX, United Kingdom</span></div>
+      </div>
+      <a class="button" href="https://www.google.com/maps/search/?api=1&query=Circolo%20Popolare%2040-41%20Rathbone%20Place%20Fitzrovia%20London%20W1T%201HX%20United%20Kingdom" target="_blank" rel="noopener">📍 Open in Maps</a>
+    </section>
+
+    <section class="card dark">
+      <p class="badge">See You There</p>
+      <h2>Arslan’s 16th</h2>
+      <p class="subtitle">A London birthday evening at Circolo Popolare. Music, food, and one very important mission: celebrating 16 properly.</p>
+      <button class="button secondary" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to Top</button>
+    </section>
+  </main>
+
+  <script>
+    const eventDate = new Date("2026-07-30T00:00:00+01:00").getTime();
+    const d=document.getElementById("daysLeft"),h=document.getElementById("hoursLeft"),m=document.getElementById("minutesLeft"),s=document.getElementById("secondsLeft");
+    function pad(n){return String(n).padStart(2,"0")}
+    function updateCountdown(){
+      const diff=eventDate-Date.now();
+      if(diff<=0){d.textContent="0";h.textContent="00";m.textContent="00";s.textContent="00";return}
+      d.textContent=Math.floor(diff/(1000*60*60*24));
+      h.textContent=pad(Math.floor((diff/(1000*60*60))%24));
+      m.textContent=pad(Math.floor((diff/(1000*60))%60));
+      s.textContent=pad(Math.floor((diff/1000)%60));
+    }
+    updateCountdown(); setInterval(updateCountdown,1000);
+    const music=document.getElementById("music"),musicBtn=document.getElementById("musicBtn"),openBtn=document.getElementById("openBtn");
+    async function toggleMusic(){
+      if(music.paused){try{await music.play();musicBtn.textContent="❚❚"}catch(e){musicBtn.textContent="▶"}}
+      else{music.pause();musicBtn.textContent="▶"}
+    }
+    musicBtn.addEventListener("click",toggleMusic);
+    openBtn.addEventListener("click",async()=>{await toggleMusic();document.querySelectorAll(".card")[1].scrollIntoView({behavior:"smooth"})});
+  </script>
+</body>
+</html>
